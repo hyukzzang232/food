@@ -1,0 +1,63 @@
+# ===== 사이트 기본 정보 =====
+title: 오늘 뭐 먹지?
+author:
+  name: hyukzzang232
+
+# GitHub Pages 주소: https://hyukzzang232.github.io/food/
+url: "https://hyukzzang232.github.io"
+baseurl: "/food"
+
+# ===== 테마 (Beautiful Jekyll) =====
+# 테마 파일을 내려받지 않고 GitHub에서 바로 가져와요.
+remote_theme: daattali/beautiful-jekyll@6.0.1
+plugins:
+  - jekyll-remote-theme
+  - jekyll-paginate
+  - jekyll-sitemap
+
+# ===== 위쪽 메뉴 =====
+navbar-links:
+  메뉴 추천: "recommend"
+  이상형 월드컵: "worldcup"
+  소개: "aboutme"
+
+# ===== 아래쪽 SNS 링크 =====
+social-network-links:
+  github: hyukzzang232
+
+# ===== 색상 =====
+navbar-col: "#FFF4E6"
+navbar-text-col: "#5C3D2E"
+link-col: "#D9480F"
+hover-col: "#E8590C"
+footer-col: "#FFF4E6"
+footer-text-col: "#5C3D2E"
+
+# ===== 기타 설정 =====
+lang: ko
+timezone: "Asia/Seoul"
+paginate: 5
+excerpt_length: 50
+date_format: "%Y년 %m월 %d일"
+markdown: kramdown
+highlighter: rouge
+permalink: /:year-:month-:day-:title/
+
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+      comments: false
+      social-share: false
+  - scope:
+      path: ""
+    values:
+      layout: "page"
+
+exclude:
+  - README.md
+  - CLAUDE.md
+  - Gemfile
+  - Gemfile.lock
