@@ -1,0 +1,20 @@
+# Jekyll이 사이트를 만들 때 생기는 파일 (GitHub Pages가 알아서 만들어요)
+_site/
+.sass-cache/
+.jekyll-cache/
+.jekyll-metadata
+
+# Ruby 관련 (로컬에서 Jekyll을 돌릴 때 생김)
+vendor/
+.bundle/
+Gemfile.lock
+
+# 운영체제 / 에디터가 만드는 파일
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# 개인용 미리보기 폴더
+demo/
