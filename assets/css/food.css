@@ -32,3 +32,38 @@
 .home-card h3 { margin: 10px 0 6px; color: var(--main); }
 .home-card p { margin: 0; font-size: 15px; }
 
+/* ===== 질문 / 선택 버튼 ===== */
+.rec-question { margin-bottom: 26px; }
+.rec-question-title { font-size: 18px; margin: 0 0 12px; color: var(--text); }
+.option-group { display: flex; flex-wrap: wrap; gap: 10px; }
+.option-btn {
+  flex: 1 1 120px;
+  padding: 12px 14px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--text);
+  font-size: 16px;
+  cursor: pointer;
+  transition: background .15s, border-color .15s, transform .1s;
+}
+.option-btn:hover { border-color: var(--main); }
+.option-btn:active { transform: scale(.97); }
+.option-btn.selected { background: var(--main); border-color: var(--main); color: #fff; font-weight: bold; }
+
+/* ===== 큰 버튼 ===== */
+.main-btn, .sub-btn {
+  padding: 14px 24px;
+  border-radius: 999px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  border: 2px solid var(--main);
+}
+.main-btn { background: var(--main); color: #fff; width: 100%; }
+.main-btn:hover:not(:disabled) { background: var(--main-dark); }
+.main-btn:disabled { background: #ddd; border-color: #ddd; color: #888; cursor: not-allowed; }
+.sub-btn { background: #fff; color: var(--main); }
+.sub-btn:hover { background: var(--soft); }
+.rec-buttons { display: flex; flex-direction: column; gap: 10px; max-width: 360px; margin: 20px auto 0; }
+
