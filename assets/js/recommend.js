@@ -1,6 +1,6 @@
 /*
  * 메뉴 추천 기능
- * 1단계: 4가지 질문 버튼을 만들고, 고른 조건을 화면에 보여줘요.
+ * 2단계: 고른 조건에 딱 맞는 음식 중에서 랜덤으로 하나를 추천해요.
  */
 (function () {
   // 질문 목록: key는 foods.js의 속성 이름과 같아요.
@@ -49,6 +49,21 @@
 
   const selected = {}; // 사용자가 고른 값 { cuisine: '한식', ... }
 
+  // 음식이 한 조건과 맞는지 확인 (with, price는 배열이라 includes로 확인)
+  function matches(food, key, value) {
+    const v = food[key];
+    return Array.isArray(v) ? v.includes(value) : v === value;
+  }
+
+  // 4가지 조건에 모두 맞는 음식만 골라요
+  function findCandidates() {
+    return FOODS.filter(function (food) {
+      return QUESTIONS.every(function (q) {
+        return matches(food, q.key, selected[q.key]);
+      });
+    });
+  }
+
   function el(tag, className, text) {
     const node = document.createElement(tag);
     if (className) node.className = className;
@@ -89,13 +104,43 @@
   }
   updateSubmit();
 
-  // 아직 추천은 안 하고, 고른 조건만 보여줘요 (다음 단계에서 추천 기능 추가)
-  const preview = el('p', 'rec-note');
+  // ===== 결과 화면 =====
+  const result = el('div', 'rec-result');
+  result.hidden = true;
+
+  function showResult(list) {
+    result.innerHTML = '';
+    if (list.length === 0) {
+      result.appendChild(el('p', 'rec-note', '😢 조건에 딱 맞는 메뉴가 없어요. 조건을 바꿔보세요!'));
+    } else {
+      const food = list[Math.floor(Math.random() * list.length)];
+      result.appendChild(el('p', 'rec-result-label', '오늘의 추천 메뉴는...'));
+      const card = el('div', 'food-card big pop');
+      card.appendChild(el('div', 'food-emoji', food.emoji));
+      card.appendChild(el('div', 'food-name', food.name));
+      card.appendChild(el('div', 'food-tags', food.cuisine + ' · ' + food.type + ' · ' + food.with.join('/')));
+      result.appendChild(card);
+    }
+
+    const buttons = el('div', 'rec-buttons');
+    const reset = el('button', 'sub-btn', '조건 다시 고르기');
+    reset.type = 'button';
+    reset.addEventListener('click', function () {
+      result.hidden = true;
+      form.hidden = false;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    buttons.appendChild(reset);
+    result.appendChild(buttons);
+  }
+
   submit.addEventListener('click', function () {
-    preview.textContent = '고른 조건: ' + selected.cuisine + ' / ' + selected.type + ' / ' +
-      selected.with + ' / 가격대 ' + selected.price;
+    form.hidden = true;
+    result.hidden = false;
+    showResult(findCandidates());
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
   app.appendChild(form);
-  app.appendChild(preview);
+  app.appendChild(result);
 })();
