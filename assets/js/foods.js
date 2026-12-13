@@ -21,7 +21,27 @@ const FOODS = [
   // 👉 여기에 중식 음식을 추가해요
 
   // ===== 일식 (팀원 2) =====
-  // 👉 여기에 일식 음식을 추가해요
+    { name: '규동', emoji: '🍚', cuisine: '일식', type: '밥', with: ['혼밥'], price: [1] },
+  { name: '가츠동', emoji: '🍱', cuisine: '일식', type: '밥', with: ['혼밥'], price: [1] },
+  { name: '오야코동', emoji: '🥚', cuisine: '일식', type: '밥', with: ['혼밥'], price: [1] },
+  { name: '카레라이스', emoji: '🍛', cuisine: '일식', type: '밥', with: ['혼밥', '친목'], price: [1] },
+  { name: '돈카츠', emoji: '🐷', cuisine: '일식', type: '밥', with: ['혼밥', '친목', '데이트'], price: [1, 2] },
+  { name: '카이센동', emoji: '🐟', cuisine: '일식', type: '밥', with: ['혼밥', '데이트'], price: [2, 3] },
+  { name: '초밥', emoji: '🍣', cuisine: '일식', type: '밥', with: ['친목', '데이트'], price: [2, 3] },
+  { name: '장어덮밥', emoji: '🐍', cuisine: '일식', type: '밥', with: ['데이트'], price: [3] },
+  { name: '오마카세', emoji: '🍣', cuisine: '일식', type: '밥', with: ['데이트'], price: [3] },
+  { name: '우동', emoji: '🍜', cuisine: '일식', type: '면', with: ['혼밥'], price: [1] },
+  { name: '야키소바', emoji: '🥢', cuisine: '일식', type: '면', with: ['혼밥', '친목'], price: [1] },
+  { name: '라멘', emoji: '🍜', cuisine: '일식', type: '면', with: ['혼밥', '친목', '데이트'], price: [1, 2] },
+  { name: '소바', emoji: '🥢', cuisine: '일식', type: '면', with: ['혼밥', '데이트'], price: [1, 2] },
+  { name: '츠케멘', emoji: '🍜', cuisine: '일식', type: '면', with: ['혼밥'], price: [2] },
+  { name: '냉우동 + 튀김 세트', emoji: '🍤', cuisine: '일식', type: '면', with: ['데이트', '친목'], price: [2] },
+  { name: '미소시루 정식', emoji: '🥣', cuisine: '일식', type: '국물', with: ['혼밥'], price: [1] },
+  { name: '오뎅탕', emoji: '🍢', cuisine: '일식', type: '국물', with: ['친목', '데이트'], price: [2] },
+  { name: '샤브샤브', emoji: '🫕', cuisine: '일식', type: '국물', with: ['친목', '데이트'], price: [2, 3] },
+  { name: '스키야키', emoji: '🥘', cuisine: '일식', type: '국물', with: ['데이트', '친목'], price: [3] },
+  { name: '모츠나베', emoji: '🍲', cuisine: '일식', type: '국물', with: ['친목'], price: [3] },
+
 
   // ===== 양식 (팀원 2) =====
   // 👉 여기에 양식 음식을 추가해요
