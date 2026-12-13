@@ -97,3 +97,22 @@
 .rec-note { margin-top: 16px; color: var(--main); }
 .rec-others { margin-top: 10px; font-size: 14px; color: #888; }
 
+/* ===== 월드컵 ===== */
+.wc-trophy { font-size: 72px; }
+.wc-desc { white-space: pre-line; color: var(--text); margin-bottom: 24px; }
+.wc-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+.wc-round { font-size: 24px; font-weight: bold; color: var(--main); }
+.wc-progress { color: #999; }
+.wc-bar { height: 8px; background: #eee; border-radius: 999px; overflow: hidden; margin-bottom: 20px; }
+.wc-bar-fill { height: 100%; background: var(--main); transition: width .3s; }
+.wc-arena { display: flex; align-items: center; gap: 12px; }
+.wc-arena .choice { flex: 1; cursor: pointer; transition: transform .15s, border-color .15s; font: inherit; }
+.wc-arena .choice:hover { transform: translateY(-4px); border-color: var(--main); }
+.wc-arena .choice .food-emoji { font-size: 80px; }
+.wc-vs { font-size: 22px; font-weight: bold; color: var(--main); }
+
+@media (max-width: 500px) {
+  .wc-arena { flex-direction: column; }
+  .wc-arena .choice { width: 100%; }
+  .wc-arena .choice .food-emoji { font-size: 56px; }
+}
