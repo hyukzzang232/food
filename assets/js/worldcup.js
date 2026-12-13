@@ -1,6 +1,6 @@
 /*
  * 음식 이상형 월드컵
- * 2단계: 진행 상황 표시(몇 번째 대결인지, 진행 막대)와 우승 화면을 추가해요.
+ * FOODS(foods.js)에서 랜덤으로 후보를 뽑아 두 개씩 대결시키고, 마지막 1등을 보여줘요.
  */
 (function () {
   const app = document.getElementById('worldcup-app');
@@ -131,8 +131,18 @@
     buttons.appendChild(again);
     box.appendChild(buttons);
     app.appendChild(box);
+    celebrate();
   }
 
+  // 우승 축하 꽃가루 (오픈소스 라이브러리 canvas-confetti 사용)
+  function celebrate() {
+    if (typeof confetti !== 'function') return; // 라이브러리를 못 불러와도 기능은 그대로 동작
+    confetti({ particleCount: 150, spread: 80, origin: { y: 0.6 } });
+    setTimeout(function () {
+      confetti({ particleCount: 80, angle: 60, spread: 60, origin: { x: 0 } });
+      confetti({ particleCount: 80, angle: 120, spread: 60, origin: { x: 1 } });
+    }, 300);
+  }
 
   showStart();
 })();
