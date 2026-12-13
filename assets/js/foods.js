@@ -26,7 +26,17 @@ const FOODS = [
   { name: '감자탕', emoji: '🥔', cuisine: '한식', type: '국물', with: ['친목'], price: [2, 3] },
   { name: '해물탕', emoji: '🦀', cuisine: '한식', type: '국물', with: ['친목', '데이트'], price: [3] },
   { name: '곱창전골', emoji: '🥘', cuisine: '한식', type: '국물', with: ['친목', '데이트'], price: [3] },
-
+  { name: '김밥', emoji: '🍙', cuisine: '한식', type: '밥', with: ['혼밥'], price: [1] },
+  { name: '비빔밥', emoji: '🍚', cuisine: '한식', type: '밥', with: ['혼밥', '데이트'], price: [1] },
+  { name: '제육덮밥', emoji: '🍛', cuisine: '한식', type: '밥', with: ['혼밥', '친목'], price: [1] },
+  { name: '불고기 정식', emoji: '🍱', cuisine: '한식', type: '밥', with: ['친목', '데이트'], price: [2] },
+  { name: '닭갈비 + 볶음밥', emoji: '🍗', cuisine: '한식', type: '밥', with: ['친목', '데이트'], price: [2] },
+  { name: '찜닭', emoji: '🍗', cuisine: '한식', type: '밥', with: ['친목', '데이트'], price: [2] },
+  { name: '육회비빔밥', emoji: '🥩', cuisine: '한식', type: '밥', with: ['혼밥', '데이트'], price: [2] },
+  { name: '삼겹살 + 볶음밥', emoji: '🥓', cuisine: '한식', type: '밥', with: ['친목', '데이트'], price: [2, 3] },
+  { name: '보쌈 정식', emoji: '🥬', cuisine: '한식', type: '밥', with: ['친목'], price: [2, 3] },
+  { name: '한우 구이', emoji: '🥩', cuisine: '한식', type: '밥', with: ['친목', '데이트'], price: [3] },
+  
   // ===== 중식 (팀원 1) =====
   // 👉 여기에 중식 음식을 추가해요
 
