@@ -1,6 +1,6 @@
 /*
  * 메뉴 추천 기능
- * 2단계: 고른 조건에 딱 맞는 음식 중에서 랜덤으로 하나를 추천해요.
+ * 4가지 조건을 고르면 FOODS(foods.js) 중에서 조건에 맞는 음식을 랜덤으로 하나 추천해요.
  */
 (function () {
   // 질문 목록: key는 foods.js의 속성 이름과 같아요.
@@ -44,10 +44,20 @@
     },
   ];
 
+  // 조건에 맞는 음식이 없을 때 조건을 하나씩 빼면서 다시 찾아요.
+  const FALLBACKS = [
+    { keys: ['cuisine', 'type', 'with', 'price'], note: '' },
+    { keys: ['cuisine', 'type', 'price'], note: '딱 맞는 메뉴가 없어서 "누구와" 조건은 빼고 골랐어요.' },
+    { keys: ['cuisine', 'type'], note: '딱 맞는 메뉴가 없어서 "누구와"와 "지갑 사정" 조건은 빼고 골랐어요.' },
+    { keys: ['cuisine'], note: '딱 맞는 메뉴가 없어서 종류만 맞춰서 골랐어요.' },
+  ];
+
   const app = document.getElementById('recommend-app');
   if (!app) return;
 
   const selected = {}; // 사용자가 고른 값 { cuisine: '한식', ... }
+  let candidates = [];  // 조건에 맞는 음식들
+  let current = null;   // 지금 추천된 음식
 
   // 음식이 한 조건과 맞는지 확인 (with, price는 배열이라 includes로 확인)
   function matches(food, key, value) {
@@ -55,13 +65,22 @@
     return Array.isArray(v) ? v.includes(value) : v === value;
   }
 
-  // 4가지 조건에 모두 맞는 음식만 골라요
   function findCandidates() {
-    return FOODS.filter(function (food) {
-      return QUESTIONS.every(function (q) {
-        return matches(food, q.key, selected[q.key]);
+    for (const step of FALLBACKS) {
+      const list = FOODS.filter(function (food) {
+        return step.keys.every(function (key) {
+          return matches(food, key, selected[key]);
+        });
       });
-    });
+      if (list.length > 0) return { list: list, note: step.note };
+    }
+    return { list: [], note: '' };
+  }
+
+  // 지금 추천된 음식과 다른 걸 랜덤으로 골라요 (후보가 1개면 그대로)
+  function pickRandom(list, exclude) {
+    const pool = list.length > 1 ? list.filter(function (f) { return f !== exclude; }) : list;
+    return pool[Math.floor(Math.random() * pool.length)];
   }
 
   function el(tag, className, text) {
@@ -108,21 +127,30 @@
   const result = el('div', 'rec-result');
   result.hidden = true;
 
-  function showResult(list) {
+  function showResult(note) {
     result.innerHTML = '';
-    if (list.length === 0) {
-      result.appendChild(el('p', 'rec-note', '😢 조건에 딱 맞는 메뉴가 없어요. 조건을 바꿔보세요!'));
-    } else {
-      const food = list[Math.floor(Math.random() * list.length)];
-      result.appendChild(el('p', 'rec-result-label', '오늘의 추천 메뉴는...'));
-      const card = el('div', 'food-card big pop');
-      card.appendChild(el('div', 'food-emoji', food.emoji));
-      card.appendChild(el('div', 'food-name', food.name));
-      card.appendChild(el('div', 'food-tags', food.cuisine + ' · ' + food.type + ' · ' + food.with.join('/')));
-      result.appendChild(card);
+    result.appendChild(el('p', 'rec-result-label', '오늘의 추천 메뉴는...'));
+    const card = el('div', 'food-card big pop');
+    card.appendChild(el('div', 'food-emoji', current.emoji));
+    card.appendChild(el('div', 'food-name', current.name));
+    card.appendChild(el('div', 'food-tags', current.cuisine + ' · ' + current.type + ' · ' + current.with.join('/')));
+    result.appendChild(card);
+
+    if (note) result.appendChild(el('p', 'rec-note', '💡 ' + note));
+
+    const others = candidates.filter(function (f) { return f !== current; });
+    if (others.length > 0) {
+      result.appendChild(el('p', 'rec-others',
+        '이런 메뉴도 있어요: ' + others.map(function (f) { return f.name; }).join(', ')));
     }
 
     const buttons = el('div', 'rec-buttons');
+    const again = el('button', 'main-btn', candidates.length > 1 ? '🔄 다른 메뉴 추천' : '🔄 다시 뽑기');
+    again.type = 'button';
+    again.addEventListener('click', function () {
+      current = pickRandom(candidates, current);
+      showResult(note);
+    });
     const reset = el('button', 'sub-btn', '조건 다시 고르기');
     reset.type = 'button';
     reset.addEventListener('click', function () {
@@ -130,14 +158,18 @@
       form.hidden = false;
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
+    buttons.appendChild(again);
     buttons.appendChild(reset);
     result.appendChild(buttons);
   }
 
   submit.addEventListener('click', function () {
+    const found = findCandidates();
+    candidates = found.list;
+    current = pickRandom(candidates, null);
     form.hidden = true;
     result.hidden = false;
-    showResult(findCandidates());
+    showResult(found.note);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
