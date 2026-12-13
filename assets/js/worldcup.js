@@ -1,6 +1,6 @@
 /*
  * 음식 이상형 월드컵
- * 1단계: 랜덤으로 뽑은 음식을 두 개씩 대결시키고, 라운드를 진행해요.
+ * 2단계: 진행 상황 표시(몇 번째 대결인지, 진행 막대)와 우승 화면을 추가해요.
  */
 (function () {
   const app = document.getElementById('worldcup-app');
@@ -64,13 +64,20 @@
   // ===== 대결 화면 =====
   function showMatch() {
     app.innerHTML = '';
+    const total = thisRound.length / 2;
     const left = thisRound[matchIndex * 2];
     const right = thisRound[matchIndex * 2 + 1];
 
     const header = el('div', 'wc-header');
     header.appendChild(el('span', 'wc-round', roundName(thisRound.length)));
+    if (total > 1) header.appendChild(el('span', 'wc-progress', (matchIndex + 1) + ' / ' + total));
     app.appendChild(header);
 
+    const bar = el('div', 'wc-bar');
+    const fill = el('div', 'wc-bar-fill');
+    fill.style.width = (matchIndex / total) * 100 + '%';
+    bar.appendChild(fill);
+    app.appendChild(bar);
 
     const arena = el('div', 'wc-arena');
     arena.appendChild(makeChoice(left));
@@ -105,10 +112,27 @@
     }
   }
 
-  // ===== 우승 화면 (간단 버전, 다음 단계에서 꾸며요) =====
+  // ===== 우승 화면 =====
   function showWinner(food) {
     app.innerHTML = '';
-    app.appendChild(el('h3', 'rec-question-title', '🏆 우승: ' + food.emoji + ' ' + food.name));
+    const box = el('div', 'wc-winner');
+    box.appendChild(el('p', 'rec-result-label', '🎉 오늘의 우승 메뉴 🎉'));
+    const card = el('div', 'food-card big pop winner');
+    card.appendChild(el('div', 'food-emoji', food.emoji));
+    card.appendChild(el('div', 'food-name', food.name));
+    card.appendChild(el('div', 'food-tags', food.cuisine + ' · ' + food.type));
+    box.appendChild(card);
+    box.appendChild(el('p', 'rec-note', '오늘은 ' + food.name + ' 먹으러 가요!'));
+
+    const buttons = el('div', 'rec-buttons');
+    const again = el('button', 'main-btn', '🔄 다시 하기');
+    again.type = 'button';
+    again.addEventListener('click', showStart);
+    buttons.appendChild(again);
+    box.appendChild(buttons);
+    app.appendChild(box);
   }
+
+
   showStart();
 })();
