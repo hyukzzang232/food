@@ -15,11 +15,54 @@
  */
 const FOODS = [
   // ===== 한식 (팀원 1) =====
-  // 👉 여기에 한식 음식을 추가해요
+  { name: '김치찌개', emoji: '🍲', cuisine: '한식', type: '국물', with: ['혼밥', '친목'], price: [1] },
+  { name: '된장찌개', emoji: '🍲', cuisine: '한식', type: '국물', with: ['혼밥', '친목'], price: [1] },
+  { name: '순두부찌개', emoji: '🌶️', cuisine: '한식', type: '국물', with: ['혼밥', '친목', '데이트'], price: [1] },
+  { name: '돼지국밥', emoji: '🍲', cuisine: '한식', type: '국물', with: ['혼밥', '친목'], price: [1] },
+  { name: '설렁탕', emoji: '🥣', cuisine: '한식', type: '국물', with: ['혼밥'], price: [1, 2] },
+  { name: '부대찌개', emoji: '🍲', cuisine: '한식', type: '국물', with: ['친목', '데이트'], price: [1, 2] },
+  { name: '갈비탕', emoji: '🍖', cuisine: '한식', type: '국물', with: ['혼밥', '데이트'], price: [2] },
+  { name: '삼계탕', emoji: '🐔', cuisine: '한식', type: '국물', with: ['혼밥', '데이트'], price: [2, 3] },
+  { name: '감자탕', emoji: '🥔', cuisine: '한식', type: '국물', with: ['친목'], price: [2, 3] },
+  { name: '해물탕', emoji: '🦀', cuisine: '한식', type: '국물', with: ['친목', '데이트'], price: [3] },
+  { name: '곱창전골', emoji: '🥘', cuisine: '한식', type: '국물', with: ['친목', '데이트'], price: [3] },
+  { name: '김밥', emoji: '🍙', cuisine: '한식', type: '밥', with: ['혼밥'], price: [1] },
+  { name: '비빔밥', emoji: '🍚', cuisine: '한식', type: '밥', with: ['혼밥', '데이트'], price: [1] },
+  { name: '제육덮밥', emoji: '🍛', cuisine: '한식', type: '밥', with: ['혼밥', '친목'], price: [1] },
+  { name: '불고기 정식', emoji: '🍱', cuisine: '한식', type: '밥', with: ['친목', '데이트'], price: [2] },
+  { name: '닭갈비 + 볶음밥', emoji: '🍗', cuisine: '한식', type: '밥', with: ['친목', '데이트'], price: [2] },
+  { name: '찜닭', emoji: '🍗', cuisine: '한식', type: '밥', with: ['친목', '데이트'], price: [2] },
+  { name: '육회비빔밥', emoji: '🥩', cuisine: '한식', type: '밥', with: ['혼밥', '데이트'], price: [2] },
+  { name: '삼겹살 + 볶음밥', emoji: '🥓', cuisine: '한식', type: '밥', with: ['친목', '데이트'], price: [2, 3] },
+  { name: '보쌈 정식', emoji: '🥬', cuisine: '한식', type: '밥', with: ['친목'], price: [2, 3] },
+  { name: '한우 구이', emoji: '🥩', cuisine: '한식', type: '밥', with: ['친목', '데이트'], price: [3] },
+    { name: '라면', emoji: '🍜', cuisine: '한식', type: '면', with: ['혼밥'], price: [1] },
+  { name: '칼국수', emoji: '🍜', cuisine: '한식', type: '면', with: ['혼밥', '친목'], price: [1] },
+  { name: '잔치국수', emoji: '🍜', cuisine: '한식', type: '면', with: ['혼밥'], price: [1] },
+  { name: '비빔국수', emoji: '🌶️', cuisine: '한식', type: '면', with: ['혼밥', '친목'], price: [1] },
+  { name: '라볶이', emoji: '🍢', cuisine: '한식', type: '면', with: ['혼밥', '친목', '데이트'], price: [1] },
+  { name: '콩국수', emoji: '🥛', cuisine: '한식', type: '면', with: ['혼밥'], price: [1] },
+  { name: '냉면', emoji: '🧊', cuisine: '한식', type: '면', with: ['혼밥', '데이트'], price: [1, 2] },
+  { name: '막국수 + 수육', emoji: '🥢', cuisine: '한식', type: '면', with: ['친목', '데이트'], price: [2, 3] },
 
   // ===== 중식 (팀원 1) =====
-  // 👉 여기에 중식 음식을 추가해요
-
+    { name: '짜장면', emoji: '🍝', cuisine: '중식', type: '면', with: ['혼밥', '친목'], price: [1] },
+  { name: '짬뽕', emoji: '🌶️', cuisine: '중식', type: '면', with: ['혼밥', '친목'], price: [1] },
+  { name: '삼선짬뽕', emoji: '🦐', cuisine: '중식', type: '면', with: ['혼밥', '데이트'], price: [2] },
+  { name: '우육면', emoji: '🍜', cuisine: '중식', type: '면', with: ['혼밥', '데이트'], price: [2] },
+  { name: '짜장면 + 탕수육 세트', emoji: '🥢', cuisine: '중식', type: '면', with: ['친목', '데이트'], price: [2] },
+  { name: '해산물 볶음면', emoji: '🦑', cuisine: '중식', type: '면', with: ['친목', '데이트'], price: [3] },
+  { name: '볶음밥', emoji: '🍳', cuisine: '중식', type: '밥', with: ['혼밥'], price: [1] },
+  { name: '마파두부밥', emoji: '🌶️', cuisine: '중식', type: '밥', with: ['혼밥'], price: [1] },
+  { name: '유린기 덮밥', emoji: '🍗', cuisine: '중식', type: '밥', with: ['혼밥', '데이트'], price: [2] },
+  { name: '마라샹궈', emoji: '🔥', cuisine: '중식', type: '밥', with: ['친목', '데이트'], price: [2, 3] },
+  { name: '꿔바로우 + 볶음밥', emoji: '🥢', cuisine: '중식', type: '밥', with: ['친목', '데이트'], price: [2, 3] },
+  { name: '딤섬 + 볶음밥', emoji: '🥟', cuisine: '중식', type: '밥', with: ['데이트', '친목'], price: [3] },
+  { name: '짬뽕밥', emoji: '🍲', cuisine: '중식', type: '국물', with: ['혼밥'], price: [1] },
+  { name: '울면', emoji: '🥣', cuisine: '중식', type: '국물', with: ['혼밥'], price: [1] },
+  { name: '마라탕', emoji: '🌶️', cuisine: '중식', type: '국물', with: ['혼밥', '친목', '데이트'], price: [1, 2] },
+  { name: '훠궈', emoji: '🫕', cuisine: '중식', type: '국물', with: ['친목', '데이트'], price: [3] },
+  
   // ===== 일식 (팀원 2) =====
   // 👉 여기에 일식 음식을 추가해요
 
