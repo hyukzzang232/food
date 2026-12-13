@@ -36,6 +36,14 @@ const FOODS = [
   { name: '삼겹살 + 볶음밥', emoji: '🥓', cuisine: '한식', type: '밥', with: ['친목', '데이트'], price: [2, 3] },
   { name: '보쌈 정식', emoji: '🥬', cuisine: '한식', type: '밥', with: ['친목'], price: [2, 3] },
   { name: '한우 구이', emoji: '🥩', cuisine: '한식', type: '밥', with: ['친목', '데이트'], price: [3] },
+    { name: '라면', emoji: '🍜', cuisine: '한식', type: '면', with: ['혼밥'], price: [1] },
+  { name: '칼국수', emoji: '🍜', cuisine: '한식', type: '면', with: ['혼밥', '친목'], price: [1] },
+  { name: '잔치국수', emoji: '🍜', cuisine: '한식', type: '면', with: ['혼밥'], price: [1] },
+  { name: '비빔국수', emoji: '🌶️', cuisine: '한식', type: '면', with: ['혼밥', '친목'], price: [1] },
+  { name: '라볶이', emoji: '🍢', cuisine: '한식', type: '면', with: ['혼밥', '친목', '데이트'], price: [1] },
+  { name: '콩국수', emoji: '🥛', cuisine: '한식', type: '면', with: ['혼밥'], price: [1] },
+  { name: '냉면', emoji: '🧊', cuisine: '한식', type: '면', with: ['혼밥', '데이트'], price: [1, 2] },
+  { name: '막국수 + 수육', emoji: '🥢', cuisine: '한식', type: '면', with: ['친목', '데이트'], price: [2, 3] },
   
   // ===== 중식 (팀원 1) =====
   // 👉 여기에 중식 음식을 추가해요
