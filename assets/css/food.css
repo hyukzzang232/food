@@ -67,3 +67,33 @@
 .sub-btn:hover { background: var(--soft); }
 .rec-buttons { display: flex; flex-direction: column; gap: 10px; max-width: 360px; margin: 20px auto 0; }
 
+/* ===== 음식 카드 ===== */
+.food-card {
+  border: 2px solid var(--line);
+  border-radius: 18px;
+  background: #fff;
+  padding: 24px 16px;
+  text-align: center;
+  color: var(--text);
+}
+.food-card .food-emoji { font-size: 64px; line-height: 1.2; }
+.food-card .food-name { font-size: 22px; font-weight: bold; margin-top: 8px; }
+.food-card .food-tags { font-size: 14px; color: #999; margin-top: 4px; }
+.food-card.big { max-width: 360px; margin: 0 auto; background: var(--soft); }
+.food-card.big .food-emoji { font-size: 96px; }
+.food-card.big .food-name { font-size: 30px; color: var(--main); }
+.food-card.winner { border-color: #FAB005; box-shadow: 0 0 0 6px rgba(250, 176, 5, .25); }
+
+.pop { animation: pop .35s ease-out; }
+@keyframes pop {
+  0% { transform: scale(.7); opacity: 0; }
+  80% { transform: scale(1.05); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+/* ===== 추천 결과 ===== */
+.rec-result, .wc-winner, .wc-start { text-align: center; }
+.rec-result-label { font-size: 18px; color: var(--text); margin-bottom: 14px; }
+.rec-note { margin-top: 16px; color: var(--main); }
+.rec-others { margin-top: 10px; font-size: 14px; color: #888; }
+
