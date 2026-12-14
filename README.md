@@ -64,18 +64,45 @@ food/
 
 | 이름 | 역할 | 주요 작업 |
 |------|------|----------|
-| [hyukzzang232](https://github.com/hyukzzang232) | 팀장 | 저장소 설정, 테마, 첫 화면, README, Issue 관리 |
-| 팀원 1 | 데이터 | 음식 데이터 (한식, 중식) |
-| 팀원 2 | 데이터 · 디자인 | 음식 데이터 (일식, 양식), 전체 디자인 |
-| 팀원 3 | 기능 | 메뉴 추천 |
-| 팀원 4 | 기능 | 음식 이상형 월드컵 |
+| 안승혁 ([hyukzzang232](https://github.com/hyukzzang232)) | 팀장 | 저장소 설정, 테마, 첫 화면, README, Issue 관리, 버그 수정 |
+| 김도희 ([kdhsunshine-maker](https://github.com/kdhsunshine-maker)) | 팀원 1 · 데이터 | 음식 데이터 (한식, 중식), 떡국·순대국 추가 |
+| 이시윤 ([boreas-source](https://github.com/boreas-source)) | 팀원 2 · 데이터 · 디자인 | 음식 데이터 (일식, 양식), 전체 디자인, 모바일 버튼 개선 |
+| 문서진 ([seojin13](https://github.com/seojin13)) | 팀원 3 · 기능 | 메뉴 추천, 추천 결과 가격대 표시 |
+| 송치준 ([colinsong07-oss](https://github.com/colinsong07-oss)) | 팀원 4 · 기능 | 음식 이상형 월드컵, 시작 화면 음식 개수 표시 |
 
 ## 6. GitHub 활동 요약
 
-<!-- 마감 전에 팀장이 정리해요 -->
 - 작업 방식: Issue 등록 → branch에서 작업 → PR → 다른 팀원 리뷰 → merge
 - Commit 규칙: `feat:` 기능, `fix:` 수정, `style:` 디자인, `docs:` 문서, `chore:` 설정
-- 통계: (작성 예정)
+- main에 직접 push하지 않고, 모든 변경은 PR과 리뷰를 거쳐 merge했어요.
+
+### 전체 통계 (12/15 기준)
+
+| 항목 | 수 |
+|------|----|
+| Commit (merge 제외) | 37개 |
+| Issue | 13개 (기능·문서 8, 개선·버그 5) |
+| Pull Request | 16개 (모두 리뷰 후 merge) |
+| 작업 branch | 16개 (PR마다 branch 1개) |
+
+### 팀원별 활동
+
+| 팀원 | Commit | 만든 PR | 리뷰·merge한 PR | 올린 Issue |
+|------|-------|--------|---------------|-----------|
+| 안승혁 (hyukzzang232) | 9 | 3 (+ 팀원3 대신 3) | 5 | 10 |
+| 김도희 (kdhsunshine-maker) | 6 | 3 | 3 | 1 |
+| 이시윤 (boreas-source) | 8 | 4 | 5 | 1 |
+| 문서진 (seojin13) | 5 | 3 (팀장이 대신 생성) | - | - |
+| 송치준 (colinsong07-oss) | 9 | 3 | 3 | 1 |
+
+### 진행 과정
+
+1. **기본 설정** (#1 → PR #10): 테마, LICENSE, .gitignore, Issue/PR 템플릿, 음식 데이터 뼈대
+2. **1차 기능** (#2~#6 → PR #9, #11, #12, #13, #16): 디자인, 음식 데이터 83개, 메뉴 추천, 이상형 월드컵
+3. **서로 개선 요청** (#14, #18, #19, #21, #25 → PR #15, #22, #24, #26, #28): 팀원끼리 Issue를 주고받고 고쳤어요
+4. **회고** (#8 → PR #17, #20, #23, #27, #29)
+
+> 팀원 3의 GitHub 계정이 일시 제한되어 push가 막혔을 때는, `git format-patch`로 만든 patch 파일을 받아 팀장이 대신 push하고 PR을 만들었어요. commit 작성자는 팀원 3 그대로 남아 있어요.
 
 ## 7. 회고
 
