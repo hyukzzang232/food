@@ -41,6 +41,7 @@
     const box = el('div', 'wc-start');
     box.appendChild(el('div', 'wc-trophy', '🏆'));
     box.appendChild(el('p', 'wc-desc', '두 음식 중 더 먹고 싶은 쪽을 고르세요.\n마지막까지 살아남은 음식이 오늘의 메뉴!'));
+    box.appendChild(el('p', 'rec-others', '총 ' + FOODS.length + '개 음식 중에서 랜덤으로 뽑아요'));
     box.appendChild(el('h3', 'rec-question-title', '몇 강으로 할까요?'));
 
     const group = el('div', 'option-group');
