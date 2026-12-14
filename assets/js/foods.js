@@ -26,6 +26,8 @@ const FOODS = [
   { name: '감자탕', emoji: '🥔', cuisine: '한식', type: '국물', with: ['친목'], price: [2, 3] },
   { name: '해물탕', emoji: '🦀', cuisine: '한식', type: '국물', with: ['친목', '데이트'], price: [3] },
   { name: '곱창전골', emoji: '🥘', cuisine: '한식', type: '국물', with: ['친목', '데이트'], price: [3] },
+  { name: '떡국', emoji: '🥣', cuisine: '한식', type: '국물', with: ['혼밥', '친목'], price: [1] },
+  { name: '순대국', emoji: '🍲', cuisine: '한식', type: '국물', with: ['혼밥', '친목'], price: [1] },
   { name: '김밥', emoji: '🍙', cuisine: '한식', type: '밥', with: ['혼밥'], price: [1] },
   { name: '비빔밥', emoji: '🍚', cuisine: '한식', type: '밥', with: ['혼밥', '데이트'], price: [1] },
   { name: '제육덮밥', emoji: '🍛', cuisine: '한식', type: '밥', with: ['혼밥', '친목'], price: [1] },
