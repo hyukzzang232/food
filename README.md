@@ -64,11 +64,11 @@ food/
 
 | 이름 | 역할 | 주요 작업 |
 |------|------|----------|
-| [hyukzzang232](https://github.com/hyukzzang232) | 팀장 | 저장소 설정, 테마, 첫 화면, README, Issue 관리, 버그 수정 |
-| [kdhsunshine-maker](https://github.com/kdhsunshine-maker) | 팀원 1 · 데이터 | 음식 데이터 (한식, 중식), 떡국·순대국 추가 |
-| [boreas-source](https://github.com/boreas-source) | 팀원 2 · 데이터 · 디자인 | 음식 데이터 (일식, 양식), 전체 디자인, 모바일 버튼 개선 |
-| [seojin13](https://github.com/seojin13) | 팀원 3 · 기능 | 메뉴 추천, 추천 결과 가격대 표시 |
-| [colinsong07-oss](https://github.com/colinsong07-oss) | 팀원 4 · 기능 | 음식 이상형 월드컵, 시작 화면 음식 개수 표시 |
+| 안승혁 ([hyukzzang232](https://github.com/hyukzzang232)) | 팀장 | 저장소 설정, 테마, 첫 화면, README, Issue 관리, 버그 수정 |
+| 김도희 ([kdhsunshine-maker](https://github.com/kdhsunshine-maker)) | 팀원 1 · 데이터 | 음식 데이터 (한식, 중식), 떡국·순대국 추가 |
+| 이시윤 ([boreas-source](https://github.com/boreas-source)) | 팀원 2 · 데이터 · 디자인 | 음식 데이터 (일식, 양식), 전체 디자인, 모바일 버튼 개선 |
+| 문서진 ([seojin13](https://github.com/seojin13)) | 팀원 3 · 기능 | 메뉴 추천, 추천 결과 가격대 표시 |
+| 송치준 ([colinsong07-oss](https://github.com/colinsong07-oss)) | 팀원 4 · 기능 | 음식 이상형 월드컵, 시작 화면 음식 개수 표시 |
 
 ## 6. GitHub 활동 요약
 
@@ -89,11 +89,11 @@ food/
 
 | 팀원 | Commit | 만든 PR | 리뷰·merge한 PR | 올린 Issue |
 |------|-------|--------|---------------|-----------|
-| hyukzzang232 (팀장) | 9 | 3 (+ 팀원3 대신 3) | 5 | 10 |
-| kdhsunshine-maker (팀원 1) | 6 | 3 | 3 | 1 |
-| boreas-source (팀원 2) | 8 | 4 | 5 | 1 |
-| seojin13 (팀원 3) | 5 | 3 (팀장이 대신 생성) | - | - |
-| colinsong07-oss (팀원 4) | 9 | 3 | 3 | 1 |
+| 안승혁 (hyukzzang232) | 9 | 3 (+ 팀원3 대신 3) | 5 | 10 |
+| 김도희 (kdhsunshine-maker) | 6 | 3 | 3 | 1 |
+| 이시윤 (boreas-source) | 8 | 4 | 5 | 1 |
+| 문서진 (seojin13) | 5 | 3 (팀장이 대신 생성) | - | - |
+| 송치준 (colinsong07-oss) | 9 | 3 | 3 | 1 |
 
 ### 진행 과정
 
