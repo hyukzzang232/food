@@ -116,3 +116,8 @@
   .wc-arena .choice { width: 100%; }
   .wc-arena .choice .food-emoji { font-size: 56px; }
 }
+
+/* 모바일에서 선택 버튼 크기 줄이기 */
+@media (max-width: 500px) {
+  .option-btn { flex: 1 1 90px; padding: 10px; font-size: 15px; }
+}
