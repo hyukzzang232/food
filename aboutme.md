@@ -19,3 +19,9 @@ subtitle: 메뉴 고민을 덜어주는 사이트
 | 이름 | 맡은 역할 |
 |------|----------|
 | [hyukzzang232](https://github.com/hyukzzang232) | 팀장 · 사이트 기본 설정, 테마, 첫 화면 |
+| [kdhsunshine-maker](https://github.com/kdhsunshine-maker) | 음식 데이터 (한식, 중식) |
+| [boreas-source](https://github.com/boreas-source) | 음식 데이터 (일식, 양식) · 사이트 디자인 |
+| [seojin13](https://github.com/seojin13) | 메뉴 추천 |
+| [colinsong07-oss](https://github.com/colinsong07-oss) | 음식 이상형 월드컵 |
+
+이 사이트는 [GitHub 저장소](https://github.com/hyukzzang232/food)에서 다섯 명이 Issue와 Pull Request로 함께 만들었어요.
