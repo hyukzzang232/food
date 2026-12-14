@@ -52,6 +52,9 @@
     { keys: ['cuisine'], note: '딱 맞는 메뉴가 없어서 종류만 맞춰서 골랐어요.' },
   ];
 
+  // 가격대 숫자를 글자로 바꿔서 보여줘요
+  const PRICE_LABEL = { 1: '만원 이하', 2: '만원~만오천원', 3: '만오천원 이상' };
+
   const app = document.getElementById('recommend-app');
   if (!app) return;
 
@@ -134,6 +137,7 @@
     card.appendChild(el('div', 'food-emoji', current.emoji));
     card.appendChild(el('div', 'food-name', current.name));
     card.appendChild(el('div', 'food-tags', current.cuisine + ' · ' + current.type + ' · ' + current.with.join('/')));
+    card.appendChild(el('div', 'food-tags', '💸 ' + current.price.map(function (p) { return PRICE_LABEL[p]; }).join(', ')));
     result.appendChild(card);
 
     if (note) result.appendChild(el('p', 'rec-note', '💡 ' + note));
